@@ -52,4 +52,28 @@ Outils arguments argumebnts / options :
         The - option is typically used to represent one of the standard input streams. 
 
 	
+mvn install:install-file \
+  -Dfile=jms-1.1.jar \
+  -DgroupId=javax.jms \
+  -DartifactId=jms \
+  -Dversion=1.1 \
+  -Dpackaging=jar \
+  -DgeneratePom=true
+
+Avec maven 3.6.3 et Java 8 sous Ubutnu 26.04, pour choisir la bonne version de java : 
+	sudo update-alternatives --config java
+	sudo update-alternatives --config javac
 	
+Bien isntaller maven 3.6.3
+	# wget https://apache.org
+	tar -xvf apache-maven-3.6.3-bin.tar.gz
+	sudo mv apache-maven-3.6.3 /opt/maven
+
+Bien avoir installé maven, ajouter dans profile / bash_profile :
+	export M2_HOME=/opt/maven
+	export PATH=$M2_HOME/bin:$PATH
+ 
+	source ~/.profile
+	mvn -v
+	
+  
